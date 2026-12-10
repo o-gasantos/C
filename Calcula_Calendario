@@ -1,250 +1,183 @@
-//Programa que recebe um ano e calcula seu calendário
+#include <stdio.h>
 
-#include<stdio.h>
-int main(){
-   //Declarações
-   int i,semana,fc1,fc2,ano,naureo,sec,epacta,lua,domingopascoa,ano2,bissexto,datapascoa;
-   //Entrada
-   printf("Digite o ano:");
-   scanf("%d",&ano);
-   //-----------------------------------
-   //Calculos para descobrir datapascoa
-   naureo=(ano%19)+1;
-   sec=(ano/100)+1;
-   fc1=(((3*sec)/4)-12);
-   fc2=((((8*sec)+5)/25)-5);
-   epacta=((11*naureo)+20+fc2-fc1)%30;
-   
-   if(((epacta==25)&&(naureo>11))||(epacta==24)){
-      epacta=epacta+1;
-   }
-  
-   lua=44-epacta;
-   
-   if(lua<21){
-      lua=lua+30;
-   }
-   
-   domingopascoa=(((5*ano)/4)-(fc1+10));
-   lua=(lua+7)-((domingopascoa+lua)%7);
-   
-   if(lua>31){
-      datapascoa=lua-31; //de abril
-   }
-   else{
-      datapascoa=lua; //de marco
-   }
-   //-----------------------------------
-   //Calculos para descobrir se bissexto eh 0 ou 1
-   ano2=ano;
-   
-   if((ano2%100)==0){
-      ano2=ano2/100;
-   }
-   if((ano2%4)==0){
-      bissexto=1; //Eh bissexto
-   }
-   if((ano2%4)!=0){
-      bissexto=0; //N eh bissexto
-   }
-   //----------------------------------
-   //Calculos para descobrir o primeiro dia da semana de janeiro
-   semana=1;
-   
-   if(bissexto==0){
-      if(datapascoa==lua){ //de marco
-         for(i=datapascoa;i>1;i--){
-            semana--;
-            if(semana==0){
-            semana=7;
-            }
-         }
-         if(semana>1){semana--;}
-         else{semana=7;}
-         for(i=28;i>1;i--){ //fevereiro
-            semana--;
-            if(semana==0){
-               semana=7;
-            }
-         }
-         if(semana>1){semana--;}
-         else{semana=7;}
-         for(i=31;i>1;i--){ //janeiro
-            semana--;
-            if(semana==0){
-               semana=7;
-            }
-         }
-      }
-      
-      else{ //de abril
-         for(i=datapascoa;i>1;i--){
-            semana--;
-            if(semana==0){
-               semana=7;
-            }
-         }
-         if(semana>1){semana--;}
-         else{semana=7;}
-         for(i=31;i>1;i--){ //marco
-            semana--;
-            if(semana==0){
-               semana=7;
-            }
-         }
-         if(semana>1){semana--;}
-         else{semana=7;}
-         for(i=28;i>1;i--){ //fevereiro
-            semana--;
-            if(semana==0){
-               semana=7;
-            }
-         }
-         if(semana>1){semana--;}
-         else{semana=7;}
-         for(i=31;i>1;i--){ //janeiro
-            semana--;
-            if(semana==0){
-               semana=7;
-            }
-         }
-      }
-   }
-   //----------------------------------
-   else{ //bissexto
-      if(datapascoa==lua){ //de marco
-         for(i=datapascoa;i>1;i--){
-            semana--;
-            if(semana==0){
-               semana=7;
-            }
-         }
-         if(semana>1){semana--;}
-         else{semana=7;}
-         for(i=29;i>1;i--){ //fevereiro
-            semana--;
-            if(semana==0){
-               semana=7;
-            }
-         }
-         if(semana>1){semana--;}
-         else{semana=7;}
-         for(i=31;i>1;i--){ //janeiro
-            semana--;
-            if(semana==0){
-               semana=7;
-            }
-         }
-      }
-      
-      else{ //de abril
-         for(i=datapascoa;i>1;i--){
-            semana--;
-           if(semana==0){
-            semana=7;
-            }
-         }
-         if(semana>1){semana--;}
-         else{semana=7;}
-         for(i=31;i>1;i--){ //marco
-            semana--;
-            if(semana==0){
-               semana=7;
-            }
-         }
-         if(semana>1){semana--;}
-         else{semana=7;}
-         for(i=29;i>1;i--){ //fevereiro
-            semana--;
-            if(semana==0){
-               semana=7;
-            }
-         }
-         if(semana>1){semana--;}
-         else{semana=7;}
-         for(i=31;i>1;i--){ //janeiro
-            semana--;
-            if(semana==0){
-               semana=7;
-            }
-         }
-      }
-   }
-  //----------------------------------
-  //Exibicao do calendario
-   int t,j,k,l=0,m;
+const char *meses[] = {
+    "Janeiro", "Fevereiro", "Marco", "Abril",
+    "Maio", "Junho", "Julho", "Agosto",
+    "Setembro", "Outubro", "Novembro", "Dezembro"
+};
 
-   printf("Calendario do ano %d",ano);
-   printf("\n|-----------------------------|\n");
+int ehBissexto(int ano) {
+    int ano2 = ano;
+    if (ano2 % 100 == 0) ano2 = ano2 / 100;
 
-   for(i=1;i<=12;i++){
-   l=0;
-   if(i==1){
-   printf("|Janeiro                      |\n");
-   t=31;
-   }
-   if(i==2){
-   printf("|Fevereiro                    |\n");
-   if(bissexto==0){t=28;}
-   if(bissexto==1){t=29;}
-   }
-   if(i==3){
-   printf("|Março                        |\n");
-   t=31;
-   }
-   if(i==4){
-   printf("|Abril                        |\n");
-   t=30;
-   }
-   if(i==5){
-   printf("|Maio                         |\n");
-   t=31;
-   }
-   if(i==6){
-   printf("|Junho                        |\n");
-   t=30;
-   }
-   if(i==7){
-   printf("|Julho                        |\n");
-   t=31;
-   }
-   if(i==8){
-   printf("|Agosto                       |\n");
-   t=31;
-   }
-   if(i==9){
-   printf("|Setembro                     |\n");
-   t=30;
-   }
-   if(i==10){
-   printf("|Outubro                      |\n");
-   t=31;
-   }
-   if(i==11){
-   printf("|Novembro                     |\n");
-   t=30;
-   }
-   if(i==12){
-   printf("|Dezembro                     |\n");
-   t=31;
-   }
+    if (ano2 % 4 == 0) return 1;
 
-   printf("|-----------------------------|\n");
-   printf("| dom seg ter qua qui sex sab |\n");
-   printf("|");
-   m=1;
-   for(j=1;j<=42;j++){
-   if(j<semana){printf("  --");l++;}
-   if((j>=semana)&&((j-l)<=t)){printf("  %02d",j-l);}
-   if((j-l)==t){k=m+1;}
-   if((j-l)>t){printf("  --");}
-   if(j%7==0){printf(" |\n|");m=0;}
-   m++;
-   }
-   if(k<8){semana=k;}
-   if(k==8){semana=1;}
-   printf("-----------------------------|\n");
-   }
+    return 0;
+}
 
-   return 0;
+int calcularPascoa(int ano) {
+    int naureo, sec, fc1, fc2;
+    int epacta, lua, domingoPascoa;
+
+    naureo = (ano % 19) + 1;
+    sec = (ano / 100) + 1;
+
+    fc1 = ((3 * sec) / 4) - 12;
+    fc2 = (((8 * sec) + 5) / 25) - 5;
+
+    epacta = ((11 * naureo) + 20 + fc2 - fc1) % 30;
+
+    if ((epacta == 25 && naureo > 11) || epacta == 24) {
+        epacta++;
+    }
+
+    lua = 44 - epacta;
+
+    if (lua < 21) lua += 30;
+
+    domingoPascoa = ((5 * ano) / 4) - (fc1 + 10);
+
+    lua = (lua + 7) - ((domingoPascoa + lua) % 7);
+
+    return lua;
+}
+
+
+int calcularPrimeiroDia(int ano, int pascoa, int bissexto) {
+    int semana = 1;
+    int fevereiro = bissexto ? 29 : 28;
+
+    // Pascoa em marco
+    if (pascoa <= 31) {
+
+        // Retrocede os dias de marco
+        for (int i = pascoa; i > 1; i--) {
+            semana = semana == 1 ? 7 : semana - 1;
+        }
+
+        semana = semana == 1 ? 7 : semana - 1;
+
+        // Retrocede fevereiro
+        for (int i = fevereiro; i > 1; i--) {
+            semana = semana == 1 ? 7 : semana - 1;
+        }
+
+        semana = semana == 1 ? 7 : semana - 1;
+
+        // Retrocede janeiro
+        for (int i = 31; i > 1; i--) {
+            semana = semana == 1 ? 7 : semana - 1;
+        }
+    }
+
+    // Pascoa em abril
+    else {
+        // Retrocede os dias de abril
+        for (int i = pascoa - 31; i > 1; i--) {
+            semana = semana == 1 ? 7 : semana - 1;
+        }
+
+        semana = semana == 1 ? 7 : semana - 1;
+
+        // Retrocede marco
+        for (int i = 31; i > 1; i--) {
+            semana = semana == 1 ? 7 : semana - 1;
+        }
+
+        semana = semana == 1 ? 7 : semana - 1;
+
+        // Retrocede fevereiro
+        for (int i = fevereiro; i > 1; i--) {
+            semana = semana == 1 ? 7 : semana - 1;
+        }
+
+        semana = semana == 1 ? 7 : semana - 1;
+
+        // Retrocede janeiro
+        for (int i = 31; i > 1; i--) {
+            semana = semana == 1 ? 7 : semana - 1;
+        }
+    }
+
+    return semana;
+}
+
+int diasNoMes(int mes, int bissexto) {
+    int dias[] = {
+        31, 28, 31, 30, 31, 30,
+        31, 31, 30, 31, 30, 31
+    };
+
+    if (mes == 2 && bissexto) {
+        return 29;
+    }
+
+    return dias[mes - 1];
+}
+
+// Exibe o calendario de um mes
+void exibirMes(int mes, int *semana, int bissexto) {
+    int totalDias = diasNoMes(mes, bissexto);
+    int dia = 1;
+    int k;
+
+    printf("|%-29s|\n", meses[mes - 1]);
+    printf("|-----------------------------|\n");
+    printf("| dom seg ter qua qui sex sab |\n");
+    printf("|");
+
+    for (int j = 1; j <= 42; j++) {
+        if (j < *semana) {
+            printf("  --");
+        } else if (dia <= totalDias) {
+            printf("  %02d", dia);
+            dia++;
+        } else {
+            printf("  --");
+        }
+
+        if (j % 7 == 0) printf(" |\n|");
+    }
+
+    // Calcula o inicio do proximo mes
+    k = ((*semana + totalDias - 1) % 7) + 1;
+    *semana = k;
+
+    printf("-----------------------------|\n");
+}
+
+void exibirCalendario(int ano, int primeiroDia, int bissexto) {
+    int semana = primeiroDia;
+
+    printf("\nCalendario do ano %d\n", ano);
+    printf("|-----------------------------|\n");
+
+    for (int mes = 1; mes <= 12; mes++) {
+        exibirMes(mes, &semana, bissexto);
+    }
+}
+
+// Funcao principal
+int main() {
+    int ano;
+    int pascoa;
+    int bissexto;
+    int primeiroDia;
+
+    printf("Digite o ano: ");
+    scanf("%d", &ano);
+
+    bissexto = ehBissexto(ano);
+
+    pascoa = calcularPascoa(ano);
+
+    primeiroDia = calcularPrimeiroDia(
+        ano,
+        pascoa,
+        bissexto
+    );
+
+    exibirCalendario(ano, primeiroDia, bissexto);
+
+    return 0;
 }
